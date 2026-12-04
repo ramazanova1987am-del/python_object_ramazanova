@@ -6,4 +6,3 @@ def print_symbols():
 
 
 print_symbols()
-
