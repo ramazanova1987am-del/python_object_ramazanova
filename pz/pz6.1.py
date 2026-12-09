@@ -7,8 +7,8 @@ a = []
 i = 0
 
 while i < n:
-a.append(random.randint(1, 50))
-i += 1
+    a.append(random.randint(1, 50))
+    i += 1
 
 print('Исходный список:', a)
 
@@ -19,9 +19,9 @@ s = 0
 i = k - 1
 
 while i < l:
-s += a[i]
-i += 1
+    s += a[i]
+    i += 1
 
 average = s / (l - k + 1)
 
-print('Среднее арифметическое:', average) 
+print('Среднее арифметическое:', average)
