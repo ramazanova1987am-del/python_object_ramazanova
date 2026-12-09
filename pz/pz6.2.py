@@ -1,32 +1,30 @@
-# 2
-# Дан целочисленный список размера N. Найти максимальное количество его одинаковых элементов.
+Дан целочисленный список размера N.
+Найти максимальное количество его одинаковых элементов.
+import random
+
 n = int(input('Введите размер списка: '))
 a = []
-
 i = 0
+
 while i < n:
-    a.append(int(input('Введите элемент: ')))
+a.append(random.randint(1, 10))
 i += 1
 
 print('Исходный список:', a)
 
-found = False
+max_count = 0
+i = 0
 
-for i in range(n):
-    b = a[:i] + a[i + 1:]
+while i < n:
+count = 0
+j = 0
+while j < n:
+    if a[i] == a[j]:
+        count += 1
+    j += 1
 
-    if all(b[j] >= b[j + 1] for j in range(len(b) - 1)):
-        element = a[i]
-        position = 0
+if count > max_count:
+    max_count = count
 
-        while position < len(b) and b[position] >= element:
-            position += 1
-
-        b.insert(position, element)
-        a = b
-        found = True
-        break
-    if found:
-        print('Упорядоченный список:', a)
-    else:
-        print('Не удалось найти элемент, нарушающий порядок')
+i += 1
+print('Максимальное количество одинаковых элементов:', max_count)
