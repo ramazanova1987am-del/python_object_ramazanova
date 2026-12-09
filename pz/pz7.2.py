@@ -1,28 +1,23 @@
-s = input('Введи строку: ')
+Дана строка из русских слов, набранных заглавными буквами.
+Заменить последующие вхождения первой буквы каждого слова на точку.
+Количество пробелов между словами не изменять.
+s = input('Введите строку: ')
 
 result = ''
+first = ''
 i = 0
 
 while i < len(s):
 if s[i] == ' ':
 result += ' '
-i += 1
+first = ''
 else:
-j = i
-
-    while j < len(s) and s[j] != ' ':
-        j += 1
-
-    word = s[i:j]
-    first = word[0]
-    new_word = first
-
-    for ch in word[1:]:
-        if ch == first:
-            new_word += '.'
-        else:
-            new_word += ch
-
-    result += new_word
-    i = j
+if first == '':
+first = s[i]
+result += s[i]
+elif s[i] == first:
+result += '.'
+else:
+result += s[i]
+i += 1
 print('Результат:', result)
