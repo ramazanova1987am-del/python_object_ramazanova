@@ -3,8 +3,8 @@
 n = int(input('Введите положительное число: '))
 
 s = str(n)
-i = 0
+i = len(s) - 1 #начинаем с последнего индекса
 
-while i < len(s):
-print(s[i], end=' ')
-i += 1
+while i >= 0:
+    print(s[i],end=' ')
+    i -= 1
