@@ -45,3 +45,5 @@ position += 1
 a.insert(position, misplaced)
 
 print('Упорядоченный список:', a)
+
+   
