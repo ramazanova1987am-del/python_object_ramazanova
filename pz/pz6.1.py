@@ -25,3 +25,5 @@ while i < l:
 average = s / (l - k + 1)
 
 print('Среднее арифметическое:', average)
+
+  
