@@ -22,3 +22,5 @@ while i < len(s):
             result += s[i]
     i += 1
 print('Результат:', result)
+
+  
