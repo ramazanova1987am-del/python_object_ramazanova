@@ -1,26 +1,27 @@
-#Дана строка из русских слов, набранных заглавными буквами.
-#Заменить последующие вхождения первой буквы каждого слова на точку.
-#Количество пробелов между словами не изменять.
+#Дан целочисленный список размера N.
+#Найти максимальное количество его одинаковых элементов.
 
-s = input('Введите строку: ')
+import random
 
-result = ''
-first = ''
+n = int(input('Введите размер списка: '))
+a = []
 i = 0
 
-while i < len(s):
-    if s[i] == ' ':
-        result += ' '
-        first = ''
-    else:
-        if first == '':
-            first = s[i]
-            result += s[i]
-        elif s[i] == first:
-            result += '.'
-        else:
-            result += s[i]
+while i < n:
+    a.append(random.randint(1, 10))
     i += 1
-print('Результат:', result)
 
-  
+print('Исходный список:', a)
+i = 0
+max_count = 0
+max_elem = a[i]
+i += 1
+
+
+while i < n:
+    count = a.count(a[i])
+    if count > max_count:
+        max_count = count
+        max_elem = a[i]
+    i += 1
+print(' элемент:', max_elem, 'количество:' , max_count)
