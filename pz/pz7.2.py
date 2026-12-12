@@ -1,27 +1,10 @@
-#Дан целочисленный список размера N.
-#Найти максимальное количество его одинаковых элементов.
+#Дано целое положительное число.
+#Вывести цифры этого числа в порядке слева направо.
+n = int(input('Введите положительное число не менее 10: '))
 
-import random
+s = str(n)
+i = len(s) - 1 #начинаем с последнего индекса
 
-n = int(input('Введите размер списка: '))
-a = []
-i = 0
-
-while i < n:
-    a.append(random.randint(1, 10))
-    i += 1
-
-print('Исходный список:', a)
-i = 0
-max_count = 0
-max_elem = a[i]
-i += 1
-
-
-while i < n:
-    count = a.count(a[i])
-    if count > max_count:
-        max_count = count
-        max_elem = a[i]
-    i += 1
-print(' элемент:', max_elem, 'количество:' , max_count)
+while i >= 0:
+    print(s[i],end=' ')
+    i -= 1
