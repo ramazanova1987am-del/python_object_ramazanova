@@ -1,31 +1,64 @@
-#Дан список размера N, все элементы которого, кроме одного,
-#упорядочены по убыванию.
-#Сделать список упорядоченным, переместив элемент,
-#нарушающий упорядоченность, на новую позицию.
+# Дан список размера N, все элементы которого,
+# кроме одного, упорядочены по убыванию.
+# Сделать список упорядоченным, переместив элемент,
+# нарушающий упорядоченность, на новую позицию.
+
 import random
 
-n = int(input('Введите размер списка (не менее 2): '))
-a = []
-i = 0
+n = int(input('Введите размер списка: '))
 
-while i < n - 1:
-    a.append(random.randint(20, 99))
-    i += 1
+if n >= 3:
 
-a.sort(reverse=True)
+    a = random.sample(range(1, n * 10 + 1), n)
 
-x = random.randint(0, 19)
-position = random.randint(0, n - 2)
-a.insert(position, x)
+    a.sort(reverse=True)
 
-print('Исходный список:', a)
+    old_index = random.randrange(n)
 
-i = 0
-while i < n - 1 and a[i] >= a[i+1]:
-    i += 1
-misplaced = a.pop(i)
-position = 0
-while position < len(a) and a[position] >= misplaced:
-        position += 1
-a.insert(position, misplaced)
-print('упорядоченный список' , a)
+    element = a.pop(old_index)
+
+    new_index = random.randrange(n)
+
+    while new_index == old_index:
+        new_index = random.randrange(n)
+
+    a.insert(new_index, element)
+
+    print('Исходный список:', a)
+
+    bad_index = -1
+    i = 0
+
+    while i < n:
+        temp = a[:i] + a[i + 1:]
+
+        ordered = True
+        j = 0
+
+        while j < len(temp) - 1:
+            if temp[j] < temp[j + 1]:
+                ordered = False
+                break
+            j += 1
+
+        if ordered:
+            bad_index = i
+            break
+
+        i += 1
+
+    # Удаляем элемент, нарушающий порядок
+    element = a.pop(bad_index)
+
+    i = 0
+
+    while i < len(a) and a[i] > element:
+        i += 1
+
+    # Вставляем элемент на правильное место
+    a.insert(i, element)
+
+    print('Упорядоченный список:', a)
+
+else:
+    print('Ошибка! Размер списка должен быть не меньше 3.')
